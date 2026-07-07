@@ -1,0 +1,49 @@
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+env/
+*.egg
+
+# Node
+node_modules/
+.next/
+dist/
+.cache/
+
+# Environment
+.env
+.env.local
+.env.*.local
+
+# Testing
+coverage/
+.pytest_cache/
+.vite/
+playwright-report/
+test-results/
+
+# Build
+*.tsbuildinfo
+*.tgz
+
+# Docker
+docker-compose.override.yml
+
+# Backup
+backups/
+
+# Logs
+*.log

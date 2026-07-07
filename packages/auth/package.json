@@ -1,0 +1,26 @@
+{
+  "name": "@homelab/auth",
+  "version": "1.0.0",
+  "main": "dist/index.js",
+  "module": "dist/index.mjs",
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.mjs",
+      "require": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc && tsc -m ESNext --outDir dist/esm && mv dist/esm/index.js dist/index.mjs",
+    "dev": "tsc -w"
+  },
+  "dependencies": {
+    "jose": "^5.6.0",
+    "@homelab/types": "workspace:*",
+    "@homelab/config": "workspace:*"
+  },
+  "devDependencies": {
+    "typescript": "^5.5.0"
+  }
+}

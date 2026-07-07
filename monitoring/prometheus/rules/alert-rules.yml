@@ -1,0 +1,146 @@
+groups:
+  - name: homelab_alerts
+    interval: 30s
+    rules:
+      - alert: HighCPUUsage
+        expr: 100 - (avg by(instance) (rate(node_cpu_seconds_total{mode="idle"}[5m])) * 100) > 80
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: "High CPU usage ({{ $value }}%)"
+          description: "CPU usage is above 80% for more than 5 minutes."
+
+      - alert: CriticalCPUUsage
+        expr: 100 - (avg by(instance) (rate(node_cpu_seconds_total{mode="idle"}[5m])) * 100) > 95
+        for: 2m
+        labels:
+          severity: critical
+        annotations:
+          summary: "Critical CPU usage ({{ $value }}%)"
+          description: "CPU usage is above 95% for more than 2 minutes."
+
+      - alert: HighMemoryUsage
+        expr: (1 - (node_memory_MemAvailable_bytes / node_memory_MemTotal_bytes)) * 100 > 85
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: "High memory usage ({{ $value }}%)"
+          description: "Memory usage is above 85% for more than 5 minutes."
+
+      - alert: CriticalMemoryUsage
+        expr: (1 - (node_memory_MemAvailable_bytes / node_memory_MemTotal_bytes)) * 100 > 95
+        for: 2m
+        labels:
+          severity: critical
+        annotations:
+          summary: "Critical memory usage ({{ $value }}%)"
+          description: "Memory usage is above 95% for more than 2 minutes."
+
+      - alert: DiskSpaceLow
+        expr: (node_filesystem_size_bytes - node_filesystem_free_bytes) / node_filesystem_size_bytes * 100 > 85
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Disk space low ({{ $value }}%)"
+          description: "Disk usage is above 85% on {{ $labels.device }} mounted at {{ $labels.mountpoint }}."
+
+      - alert: DiskSpaceCritical
+        expr: (node_filesystem_size_bytes - node_filesystem_free_bytes) / node_filesystem_size_bytes * 100 > 95
+        for: 2m
+        labels:
+          severity: critical
+        annotations:
+          summary: "Disk space critical ({{ $value }}%)"
+          description: "Disk usage is above 95% on {{ $labels.device }} mounted at {{ $labels.mountpoint }}."
+
+      - alert: HighDiskIO
+        expr: rate(node_disk_io_time_seconds_total[5m]) > 0.9
+        for: 10m
+        labels:
+          severity: warning
+        annotations:
+          summary: "High disk I/O on {{ $labels.device }}"
+          description: "Disk I/O on {{ $labels.device }} is above 90% for 10 minutes."
+
+      - alert: HighDiskLatency
+        expr: rate(node_disk_read_time_seconds_total[5m]) / rate(node_disk_reads_completed_total[5m]) > 0.1
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: "High disk read latency on {{ $labels.device }}"
+          description: "Average disk read latency is above 100ms on {{ $labels.device }}."
+
+      - alert: NodeDown
+        expr: up == 0
+        for: 1m
+        labels:
+          severity: critical
+        annotations:
+          summary: "Instance {{ $labels.instance }} is down"
+          description: "{{ $labels.instance }} has been unreachable for more than 1 minute."
+
+      - alert: HighNetworkTraffic
+        expr: rate(node_network_receive_bytes_total[5m]) > 1e9
+        for: 10m
+        labels:
+          severity: warning
+        annotations:
+          summary: "High network receive traffic ({{ $value | humanize }}bps)"
+          description: "Network receive traffic on {{ $labels.device }} is above 1 Gbps."
+
+      - alert: ContainerRestartLoop
+        expr: rate(container_last_seen[5m]) > 3
+        for: 5m
+        labels:
+          severity: critical
+        annotations:
+          summary: "Container {{ $labels.name }} restart loop detected"
+          description: "Container {{ $labels.name }} has restarted multiple times in the last 5 minutes."
+
+      - alert: ContainerOOMKilled
+        expr: container_oom_events_total > 0
+        for: 1m
+        labels:
+          severity: critical
+        annotations:
+          summary: "Container OOM killed: {{ $labels.name }}"
+          description: "Container {{ $labels.name }} was killed due to out of memory."
+
+      - alert: HighContainerCPU
+        expr: sum(rate(container_cpu_usage_seconds_total{name!=""}[5m])) by (name) * 100 > 90
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: "High CPU usage: {{ $labels.name }}"
+          description: "Container {{ $labels.name }} is using {{ $value }}% CPU."
+
+      - alert: HighContainerMemory
+        expr: container_memory_working_set_bytes{name!=""} / container_spec_memory_limit_bytes{name!=""} * 100 > 85
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: "High memory usage: {{ $labels.name }}"
+          description: "Container {{ $labels.name }} is using {{ $value }}% of its memory limit."
+
+      - alert: HostTemperatureHigh
+        expr: node_hwmon_temp_celsius > 70
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: "High system temperature ({{ $value }}°C)"
+          description: "System temperature is above 70°C."
+
+      - alert: SystemRebooted
+        expr: time() - node_boot_time_seconds < 300
+        labels:
+          severity: info
+        annotations:
+          summary: "System has been rebooted"
+          description: "The system booted {{ $value }} seconds ago."

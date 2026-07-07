@@ -1,0 +1,57 @@
+global:
+  resolve_timeout: 5m
+  smtp_from: "{{ .Env.SMTP_FROM }}"
+  smtp_smarthost: "{{ .Env.SMTP_HOST }}:{{ .Env.SMTP_PORT }}"
+  smtp_auth_username: "{{ .Env.SMTP_USER }}"
+  smtp_auth_password: "{{ .Env.SMTP_PASSWORD }}"
+  smtp_require_tls: "{{ .Env.SMTP_TLS }}"
+
+route:
+  group_by: ['alertname', 'severity']
+  group_wait: 30s
+  group_interval: 5m
+  repeat_interval: 4h
+  receiver: 'default'
+  routes:
+    - receiver: 'critical'
+      match:
+        severity: critical
+      continue: true
+    - receiver: 'warning'
+      match:
+        severity: warning
+      continue: true
+    - receiver: 'default'
+
+receivers:
+  - name: 'default'
+    slack_configs:
+      - api_url: "{{ .Env.SLACK_WEBHOOK_URL }}"
+        channel: '#homelab-alerts'
+        send_resolved: true
+        title: '{{ .GroupLabels.alertname }}'
+        text: '{{ .CommonAnnotations.description }}'
+    discord_configs:
+      - webhook_url: "{{ .Env.DISCORD_WEBHOOK_URL }}"
+        send_resolved: true
+        title: '{{ .GroupLabels.alertname }}'
+        message: '{{ .CommonAnnotations.description }}'
+
+  - name: 'critical'
+    email_configs:
+      - to: "{{ .Env.ALERT_EMAIL_TO }}"
+        send_resolved: true
+        headers:
+          subject: '[CRITICAL] {{ .GroupLabels.alertname }}'
+    telegram_configs:
+      - bot_token: "{{ .Env.TELEGRAM_BOT_TOKEN }}"
+        chat_id: "{{ .Env.TELEGRAM_CHAT_ID }}"
+        send_resolved: true
+        message: '🔥 *{{ .GroupLabels.alertname }}*\n{{ .CommonAnnotations.description }}'
+
+  - name: 'warning'
+    discord_configs:
+      - webhook_url: "{{ .Env.DISCORD_WEBHOOK_URL }}"
+        send_resolved: true
+        title: '⚠️ {{ .GroupLabels.alertname }}'
+        message: '{{ .CommonAnnotations.description }}'

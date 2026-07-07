@@ -1,0 +1,30 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "NodeNext",
+    "moduleResolution": "NodeNext",
+    "lib": ["ES2022"],
+    "strict": true,
+    "skipLibCheck": true,
+    "esModuleInterop": true,
+    "allowSyntheticDefaultImports": true,
+    "forceConsistentCasingInFileNames": true,
+    "resolveJsonModule": true,
+    "isolatedModules": true,
+    "noEmit": true,
+    "baseUrl": ".",
+    "paths": {
+      "@homelab-os/*": ["packages/*/src"],
+      "@homelab-os/ui": ["packages/ui/src"],
+      "@homelab-os/types": ["packages/types/src"],
+      "@homelab-os/config": ["packages/config/src"],
+      "@homelab-os/auth": ["packages/auth/src"],
+      "@homelab-os/charts": ["packages/charts/src"],
+      "@homelab-os/hooks": ["packages/hooks/src"],
+      "@homelab-os/sdk": ["packages/sdk/src"],
+      "@homelab-os/docker": ["packages/docker/src"],
+      "@homelab-os/monitoring": ["packages/monitoring/src"]
+    }
+  },
+  "exclude": ["node_modules", "dist", "build", ".next"]
+}

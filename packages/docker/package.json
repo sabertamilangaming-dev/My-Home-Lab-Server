@@ -1,0 +1,26 @@
+{
+  "name": "@homelab/docker",
+  "version": "1.0.0",
+  "description": "Docker management utilities for HomelabOS",
+  "main": "dist/index.js",
+  "module": "dist/index.mjs",
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.mjs",
+      "require": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc && tsc -m ESNext --outDir dist/esm && mv dist/esm/index.js dist/index.mjs",
+    "dev": "tsc -w"
+  },
+  "dependencies": {
+    "@homelab/types": "workspace:*",
+    "zod": "^3.23.0"
+  },
+  "devDependencies": {
+    "typescript": "^5.5.0"
+  }
+}

@@ -1,0 +1,54 @@
+---
+version: 1
+services:
+  - name: "Dashboard"
+    icon: "homelab"
+    href: "https://app.${DOMAIN}"
+    description: "Main control panel"
+    group: "Core"
+    widget:
+      type: "homelab"
+      url: "http://api:8000"
+      key: ""
+
+  - name: "Traefik"
+    icon: "traefik"
+    href: "https://traefik.${DOMAIN}"
+    description: "Reverse Proxy Dashboard"
+    group: "Infrastructure"
+
+  - name: "Portainer"
+    icon: "portainer"
+    href: "https://portainer.${DOMAIN}"
+    description: "Container Management"
+    group: "Infrastructure"
+
+  - name: "Grafana"
+    icon: "grafana"
+    href: "https://grafana.${DOMAIN}"
+    description: "Metrics & Dashboards"
+    group: "Monitoring"
+
+  - name: "Prometheus"
+    icon: "prometheus"
+    href: "https://prometheus.${DOMAIN}"
+    description: "Metrics Collection"
+    group: "Monitoring"
+
+  - name: "Uptime Kuma"
+    icon: "uptimekuma"
+    href: "https://uptime.${DOMAIN}"
+    description: "Uptime Monitoring"
+    group: "Monitoring"
+
+  - name: "AI Assistant"
+    icon: "openai"
+    href: "https://ai.${DOMAIN}"
+    description: "AI Chat Interface"
+    group: "AI"
+
+  - name: "Nginx Proxy Manager"
+    icon: "nginx"
+    href: "https://npm.${DOMAIN}"
+    description: "Proxy Management"
+    group: "Networking"

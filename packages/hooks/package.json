@@ -1,0 +1,28 @@
+{
+  "name": "@homelab/hooks",
+  "version": "1.0.0",
+  "description": "Shared React hooks for HomelabOS",
+  "main": "dist/index.js",
+  "module": "dist/index.mjs",
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.mjs",
+      "require": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc && tsc -m ESNext --outDir dist/esm && mv dist/esm/index.js dist/index.mjs",
+    "dev": "tsc -w"
+  },
+  "dependencies": {
+    "react": "^19.0.0",
+    "@homelab/types": "workspace:*",
+    "@homelab/sdk": "workspace:*"
+  },
+  "devDependencies": {
+    "typescript": "^5.5.0",
+    "@types/react": "^19.0.0"
+  }
+}

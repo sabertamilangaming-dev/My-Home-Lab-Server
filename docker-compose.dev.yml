@@ -1,0 +1,106 @@
+version: '3.8'
+
+services:
+  # Development overrides
+  api:
+    build:
+      target: development
+    volumes:
+      - ./apps/api:/app
+      - /app/node_modules
+      - /app/.next
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+    environment:
+      - NODE_ENV=development
+      - PYTHONPATH=/app
+      - RELOAD=true
+    command: ["uvicorn", "main:app", "--host", "0.0.0.0", "--port", "8000", "--reload"]
+    ports:
+      - "8000:8000"
+      - "5678:5678"  # Debug port
+
+  web:
+    build:
+      target: development
+    volumes:
+      - ./apps/web:/app
+      - /app/node_modules
+      - /app/.next
+    environment:
+      - NODE_ENV=development
+      - NEXT_TELEMETRY_DISABLED=1
+    command: ["npm", "run", "dev"]
+    ports:
+      - "3000:3000"
+
+  socket:
+    build:
+      target: development
+    volumes:
+      - ./apps/socket:/app
+      - /app/node_modules
+    environment:
+      - NODE_ENV=development
+    command: ["npm", "run", "dev"]
+    ports:
+      - "3001:3001"
+      - "9229:9229"  # Debug port
+
+  worker:
+    build:
+      target: development
+    volumes:
+      - ./apps/worker:/app
+      - /app/node_modules
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+    environment:
+      - NODE_ENV=development
+    command: ["celery", "-A", "worker.celery_app", "worker", "--loglevel=info", "--pool=threads"]
+
+  # Development database with pgAdmin
+  pgadmin:
+    image: dpage/pgadmin4:8.4
+    container_name: homelab-pgadmin
+    environment:
+      PGADMIN_DEFAULT_EMAIL: ${PGADMIN_EMAIL:-admin@homelab.local}
+      PGADMIN_DEFAULT_PASSWORD: ${PGADMIN_PASSWORD}
+      PGADMIN_CONFIG_SERVER_MODE: 'False'
+    volumes:
+      - pgadmin_data:/var/lib/pgadmin
+    ports:
+      - "5050:80"
+    depends_on:
+      - postgres
+    networks:
+      - homelab-internal
+    profiles:
+      - tools
+
+  redis-commander:
+    image: ghcr.io/joeferner/redis-commander:latest
+    container_name: homelab-redis-commander
+    environment:
+      - REDIS_HOSTS=local:redis:6379
+    ports:
+      - "8081:8081"
+    depends_on:
+      - redis
+    networks:
+      - homelab-internal
+    profiles:
+      - tools
+
+  # Mailhog for email testing
+  mailhog:
+    image: mailhog/mailhog:v1.0.1
+    container_name: homelab-mailhog
+    ports:
+      - "1025:1025"  # SMTP
+      - "8025:8025"  # Web UI
+    networks:
+      - homelab-internal
+    profiles:
+      - tools
+
+volumes:
+  pgadmin_data:

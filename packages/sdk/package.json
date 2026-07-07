@@ -1,0 +1,45 @@
+{
+  "name": "@homelab/sdk",
+  "version": "1.0.0",
+  "main": "dist/index.js",
+  "module": "dist/index.mjs",
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.mjs",
+      "require": "./dist/index.js"
+    },
+    "./client": {
+      "types": "./dist/client.d.ts",
+      "import": "./dist/client.mjs",
+      "require": "./dist/client.js"
+    },
+    "./socket": {
+      "types": "./dist/socket.d.ts",
+      "import": "./dist/socket.mjs",
+      "require": "./dist/socket.js"
+    },
+    "./queries": {
+      "types": "./dist/queries.d.ts",
+      "import": "./dist/queries.mjs",
+      "require": "./dist/queries.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc && tsc -m ESNext --outDir dist/esm && mv dist/esm/index.js dist/index.mjs",
+    "dev": "tsc -w"
+  },
+  "dependencies": {
+    "@homelab/types": "workspace:*",
+    "@homelab/auth": "workspace:*",
+    "@homelab/config": "workspace:*",
+    "@tanstack/react-query": "^5.56.0",
+    "socket.io-client": "^4.7.0",
+    "react": "^19.0.0"
+  },
+  "devDependencies": {
+    "typescript": "^5.5.0",
+    "@types/react": "^19.0.0"
+  }
+}
