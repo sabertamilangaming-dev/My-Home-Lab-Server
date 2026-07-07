@@ -112,6 +112,8 @@ services:
       target: production
     container_name: homelab-api
     restart: unless-stopped
+    ports:
+      - "${API_PORT:-8000}:8000"
     environment:
       - DATABASE_URL=postgresql+asyncpg://${POSTGRES_USER:-homelab}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB:-homelab}
       - REDIS_URL=redis://redis:6379/0
@@ -152,10 +154,12 @@ services:
       target: production
     container_name: homelab-web
     restart: unless-stopped
+    ports:
+      - "${WEB_PORT:-3000}:3000"
     environment:
-      - NEXT_PUBLIC_API_URL=https://api.${DOMAIN}
-      - NEXT_PUBLIC_SOCKET_URL=https://socket.${DOMAIN}
-      - NEXT_PUBLIC_APP_URL=https://app.${DOMAIN}
+      - NEXT_PUBLIC_API_URL=http://localhost:${API_PORT:-8000}
+      - NEXT_PUBLIC_SOCKET_URL=http://localhost:${SOCKET_PORT:-8001}
+      - NEXT_PUBLIC_APP_URL=http://localhost:${WEB_PORT:-3000}
       - NODE_ENV=production
     depends_on:
       api:
@@ -211,6 +215,8 @@ services:
       target: production
     container_name: homelab-socket
     restart: unless-stopped
+    ports:
+      - "${SOCKET_PORT:-8001}:8001"
     environment:
       - REDIS_URL=redis://redis:6379/0
       - SECRET_KEY=${SECRET_KEY}
@@ -313,6 +319,8 @@ services:
     image: grafana/grafana:11.1
     container_name: homelab-grafana
     restart: unless-stopped
+    ports:
+      - "${GRAFANA_PORT:-3001}:3000"
     environment:
       - GF_SECURITY_ADMIN_USER=${GRAFANA_USER:-admin}
       - GF_SECURITY_ADMIN_PASSWORD=${GRAFANA_PASSWORD}
