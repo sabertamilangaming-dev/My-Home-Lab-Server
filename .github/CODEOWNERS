@@ -1,0 +1,18 @@
+# Code ownership for HomelabOS
+
+* @sabertamilangaming-dev
+
+# API and backend code
+apps/api/ @sabertamilangaming-dev
+apps/worker/ @sabertamilangaming-dev
+apps/socket/ @sabertamilangaming-dev
+
+# Frontend code
+apps/web/ @sabertamilangaming-dev
+
+# Shared packages
+packages/ @sabertamilangaming-dev
+
+# Infrastructure
+docker-compose.yml @sabertamilangaming-dev
+monitoring/ @sabertamilangaming-dev
