@@ -7,7 +7,7 @@ authors = ["HomelabOS"]
 [tool.poetry.dependencies]
 python = "^3.13"
 fastapi = { version = "^0.115.0", extras = ["standard"] }
-uvicorn = { version = "^0.30.0", extras = ["standard"] }
+uvicorn = { version = ">=0.30,<0.51", extras = ["standard"] }
 sqlalchemy = "^2.0.35"
 asyncpg = "^0.30.0"
 alembic = "^1.13.0"
