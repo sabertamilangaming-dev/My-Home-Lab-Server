@@ -7,6 +7,17 @@
 .PHONY: help up down restart logs ps build test lint format clean db-migrate db-seed db-reset backup restore
 
 # Default target
+# ============================================
+# INITIAL SETUP
+# ============================================
+
+init:
+	@echo "Creating required networks..."
+	docker network create homelab-public 2>/dev/null || true
+	@echo "Creating required directories..."
+	mkdir -p homepage/icons
+	@echo "Setup complete"
+
 help:
 	@echo "HomelabOS - Available commands:"
 	@echo ""
