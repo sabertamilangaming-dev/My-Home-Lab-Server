@@ -138,7 +138,7 @@ jobs:
           password: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Build and push API
-        uses: docker/build-push-action@v6
+        uses: docker/build-push-action@v7
         with:
           context: apps/api
           push: true
@@ -147,7 +147,7 @@ jobs:
             ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}/api:${{ github.sha }}
 
       - name: Build and push Web
-        uses: docker/build-push-action@v6
+        uses: docker/build-push-action@v7
         with:
           context: apps/web
           push: true
@@ -156,7 +156,7 @@ jobs:
             ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}/web:${{ github.sha }}
 
       - name: Build and push Worker
-        uses: docker/build-push-action@v6
+        uses: docker/build-push-action@v7
         with:
           context: apps/worker
           push: true
@@ -165,7 +165,7 @@ jobs:
             ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}/worker:${{ github.sha }}
 
       - name: Build and push Socket
-        uses: docker/build-push-action@v6
+        uses: docker/build-push-action@v7
         with:
           context: apps/socket
           push: true
