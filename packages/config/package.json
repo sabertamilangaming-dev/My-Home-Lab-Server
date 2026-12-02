@@ -34,7 +34,7 @@
     "@homelab/types": "workspace:*"
   },
   "dependencies": {
-    "zod": "^3.23.0"
+    "zod": "^4.4.3"
   },
   "engines": {
     "node": ">=20.0.0"
